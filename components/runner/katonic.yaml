@@ -1,0 +1,71 @@
+apiVersion: langbot/v1
+kind: Runner
+metadata:
+  name: katonic
+  label:
+    en_US: Katonic
+    zh_Hans: Katonic
+  description:
+    en_US: "Answer with an agent built and governed on Katonic"
+    zh_Hans: "使用在 Katonic 上构建和治理的智能体进行回复"
+spec:
+  usages: [agent]
+  config:
+    - name: base-url
+      type: string
+      label:
+        en_US: Katonic URL
+        zh_Hans: Katonic 地址
+      description:
+        en_US: "Address of your Katonic platform, for example https://katonic.example.com"
+        zh_Hans: "Katonic 平台地址，例如 https://katonic.example.com"
+      required: true
+      default: ""
+    - name: api-key
+      type: secret
+      label:
+        en_US: Katonic API key
+        zh_Hans: Katonic API 密钥
+      description:
+        en_US: "A key with the Chat scope, created in the Katonic Developer Hub"
+        zh_Hans: "在 Katonic Developer Hub 中创建的、具有 Chat 权限的密钥"
+      required: true
+      default: ""
+    - name: agent-id
+      type: string
+      label:
+        en_US: Agent ID
+        zh_Hans: 智能体 ID
+      description:
+        en_US: "ID of the published Katonic agent that should answer"
+        zh_Hans: "负责回复的已发布 Katonic 智能体的 ID"
+      required: true
+      default: ""
+    - name: keep-conversation
+      type: boolean
+      label:
+        en_US: Keep one Katonic conversation per chat
+        zh_Hans: 每个会话保持一个 Katonic 对话
+      description:
+        en_US: "On: the agent remembers earlier messages in the same chat. Off: every message starts fresh."
+        zh_Hans: "开启：智能体记住同一会话中的先前消息。关闭：每条消息都重新开始。"
+      default: true
+    - name: timeout-seconds
+      type: integer
+      label:
+        en_US: Timeout (seconds)
+        zh_Hans: 超时（秒）
+      default: 120
+    - name: verify-tls
+      type: boolean
+      label:
+        en_US: Verify the Katonic TLS certificate
+        zh_Hans: 验证 Katonic 的 TLS 证书
+      description:
+        en_US: "Turn off only for a test install with a self-signed certificate"
+        zh_Hans: "仅在使用自签名证书的测试环境中关闭"
+      default: true
+execution:
+  python:
+    path: ./katonic.py
+    attr: Katonic
