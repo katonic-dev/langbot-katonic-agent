@@ -104,3 +104,7 @@ The package is written to `dist/`.
 pip install pytest pytest-asyncio httpx
 pytest
 ```
+
+## Licence
+
+Apache License 2.0. See [LICENSE](LICENSE).
